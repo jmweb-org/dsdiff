@@ -68,6 +68,8 @@ exactly the same buckets as the reference.
 - **Cardinality**: a categorical column gaining or losing distinct values.
 - **Distribution drift**: the population stability index (PSI) per column,
   numeric columns binned by quantiles and categoricals by frequency.
+  When a shared categorical column contains only nulls in both nonempty
+  datasets, its PSI is unavailable and the other checks still run.
 
 ## Severity and the PSI scale
 
@@ -83,7 +85,7 @@ to tighten the gate.
 | --- | --- |
 | 0 | Ran; no blocking finding (or `--check` not set) |
 | 1 | `--check` found a finding at or above the fail threshold |
-| 2 | A file was missing or in an unsupported format |
+| 2 | Invalid input, including missing files, unsupported formats, or a comparison with no PSI bins |
 
 ## License
 

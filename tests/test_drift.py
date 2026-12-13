@@ -51,3 +51,13 @@ def test_severity_thresholds():
     assert severity_for_psi(0.15) is Severity.MEDIUM
     assert severity_for_psi(PSI_HIGH) is Severity.HIGH
     assert severity_for_psi(1.0) is Severity.HIGH
+
+
+def test_psi_rejects_zero_bins():
+    with pytest.raises(ValueError, match="PSI requires at least one bin or category"):
+        psi_from_counts(np.array([]), np.array([]))
+
+
+def test_psi_rejects_two_empty_frequency_maps():
+    with pytest.raises(ValueError, match="PSI requires at least one bin or category"):
+        psi_from_frequencies({}, {})

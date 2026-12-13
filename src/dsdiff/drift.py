@@ -26,6 +26,8 @@ class Severity(str, Enum):
 
 
 def _normalize(counts: np.ndarray) -> np.ndarray:
+    if counts.size == 0:
+        raise ValueError("PSI requires at least one bin or category")
     total = counts.sum()
     if total <= 0:
         # Uniform fallback keeps PSI finite when a side is empty.

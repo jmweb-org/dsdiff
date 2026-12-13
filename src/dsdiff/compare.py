@@ -122,7 +122,19 @@ def _drift_finding(old: ColumnProfile, new: ColumnProfile) -> list[Finding]:
     if old.kind == NUMERIC and old.numeric and new.numeric:
         psi = psi_from_counts(old.numeric.counts, new.numeric.counts)
     else:
-        psi = psi_from_frequencies(category_frequencies(old), category_frequencies(new))
+        old_freq = category_frequencies(old)
+        new_freq = category_frequencies(new)
+        # Shared all-null categorical columns have no PSI, but other checks still apply.
+        if (
+            old.kind != NUMERIC
+            and old.count == new.count == 0
+            and old.null_count > 0
+            and new.null_count > 0
+            and not old_freq
+            and not new_freq
+        ):
+            return []
+        psi = psi_from_frequencies(old_freq, new_freq)
     severity = severity_for_psi(psi)
     if severity is Severity.LOW:
         return []
